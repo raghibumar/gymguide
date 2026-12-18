@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const root = path.join(here, '..')
-const mdDirs = [path.join(root, '..', 'universal'), path.join(root, '..', 'personal')]
+const mdDirs = [path.join(root, 'content', 'universal'), path.join(root, 'content', 'personal')]
 
 function localPath(url) {
   let m = /raw\.githubusercontent\.com\/yuhonas\/free-exercise-db\/main\/exercises\/([^/]+)\/(\d+)\.jpg/.exec(url)

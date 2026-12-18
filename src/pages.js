@@ -1,11 +1,11 @@
 // Every page of the site. The text comes straight from the Markdown files,
 // so editing a .md file changes the website.
-import home from '../../universal/README.md?raw'
-import equipment from '../../universal/01-gym-equipment.md?raw'
-import system from '../../universal/02-training-system.md?raw'
-import workouts from '../../universal/03-workouts.md?raw'
-import diet from '../../universal/04-diet.md?raw'
-import myPlan from '../../personal/my-plan.md?raw'
+import home from '../content/universal/00-start-here.md?raw'
+import equipment from '../content/universal/01-gym-equipment.md?raw'
+import system from '../content/universal/02-training-system.md?raw'
+import workouts from '../content/universal/03-workouts.md?raw'
+import diet from '../content/universal/04-diet.md?raw'
+import myPlan from '../content/personal/my-plan.md?raw'
 
 // The personal page shows while you work on your own computer (npm run dev).
 // It is left out of the built site (npm run build), so it never goes public by mistake.
@@ -13,7 +13,7 @@ import myPlan from '../../personal/my-plan.md?raw'
 export const SHOW_PERSONAL = import.meta.env.DEV || import.meta.env.VITE_SHOW_PERSONAL === 'true'
 
 export const pages = [
-  { path: '/', file: 'README.md', title: 'Start Here', icon: '🏁', group: 'Guide', content: home },
+  { path: '/', file: '00-start-here.md', title: 'Start Here', icon: '🏁', group: 'Guide', content: home },
   { path: '/equipment', file: '01-gym-equipment.md', title: 'Gym Equipment', icon: '🏋️', group: 'Guide', content: equipment },
   { path: '/system', file: '02-training-system.md', title: 'Training System', icon: '🪜', group: 'Guide', content: system },
   { path: '/workouts', file: '03-workouts.md', title: 'Workouts', icon: '💪', group: 'Guide', content: workouts },
