@@ -6,12 +6,11 @@ A complete gym and gymnastics guide in simple words. It starts from zero and kee
 
 | Folder or file | What it is |
 |---|---|
-| `content/universal/` | The guide pages: start page, gym equipment, the 5-level training system, daily workouts, diet. |
-| `content/personal/` | One person's own 3-month plan. It is not shown on the public site. |
-| `src/` | The React code that shows the pages. |
+| `src/pages/` | One file for each page of the site. |
+| `src/data/` | All the words of the guide: every exercise, tool, food and table. |
 | `public/photos/` | The site's own copy of every photo. |
 
-The site reads the Markdown files directly. **To change any text, edit the `.md` file in `content/`.** Nothing is copied into the code.
+This is a normal React site. There are no Markdown pages. **To change any text, edit the matching file in `src/data/`.**
 
 ## Run it on your computer
 
@@ -31,9 +30,22 @@ npm run build
 The finished site is in `dist/`. That folder can go on any static web host.
 The personal plan is left out of the built site. You still see it with `npm run dev`.
 
-## Adding a photo
+## Install on a phone and use offline
 
-Add the image to a Markdown page, then run this so the site keeps its own copy:
+The built site can be installed like an app ("Install app" button, or "Add to Home screen" in the browser menu). After the first visit it saves the pages and every photo, so it works with no internet. This only works on the built site served over https (or on localhost).
+
+| File | What it does |
+|---|---|
+| `public/manifest.webmanifest` | The app name, colours and icons. |
+| `public/sw.js` | Serves the saved copies when there is no internet. |
+| `src/offline.js` | Turns the helper on and saves the photos. |
+| `scripts/make-icons.mjs` | Draws the app icons. |
+
+To try the built site on your computer: `npm run build` then `npm run preview` and open http://localhost:4174
+
+## Photos
+
+Every photo is stored in `public/photos`. To check that none is missing:
 
 ```
 npm run photos
@@ -43,13 +55,19 @@ npm run photos
 
 | File | What it does |
 |---|---|
-| `src/pages.js` | The list of pages and which Markdown file each one shows. |
-| `src/App.jsx` | Layout, side menu, page, and the "On this page" list. |
-| `src/Home.jsx` | The home page: quote banner, today's workout, page cards. |
-| `src/quotes.js` | The quotes and the photos behind them. Add your own here. |
-| `src/photos.js` | Swaps internet photo addresses for the site's own copies. |
-| `scripts/fetch-photos.mjs` | Copies the photos into `public/photos`. |
-| `src/styles.css` | All colours and sizes, including dark mode. |
+| `src/App.jsx` | Layout, side menu and the list of routes. |
+| `src/nav.js` | The pages in the menu. |
+| `src/ui.jsx` | Shared parts: cards, tables, tabs, photos (tap to zoom), tick boxes, icons, counting numbers. |
+| `src/pages/Workouts.jsx` | Day 1 to Day 6 tabs with one card for each exercise. |
+| `src/pages/Equipment.jsx` | Photo cards for every tool, with search and filters. |
+| `src/pages/System.jsx` | The level picker: your week, exercises and test. |
+| `src/pages/Diet.jsx` | The food pages and the calorie and protein calculator. |
+| `src/pages/Motivation.jsx` | Links to motivation channels and gym music on YouTube. The list of links is at the top of this file: add or remove a line to change it. |
+| `src/pages/Plan.jsx` | The personal 3-month plan with goals you can tick. |
+| `src/Home.jsx`, `src/quotes.js` | The home page and its quotes. |
+| `src/styles.css` | The whole look: colours, sizes, motion, dark mode, phone layout. Colours are at the top. |
+
+Ticks, the chosen level and numbers typed into the calculator are saved in the visitor's own browser. Nothing is sent anywhere.
 
 ## Credits
 

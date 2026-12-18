@@ -1,0 +1,1017 @@
+{
+ "title": "My Plan — 3 Months at a Time",
+ "intro": [
+  {
+   "type": "p",
+   "text": "This page is my own road map. It tells me **what to do now** and **what to do next**."
+  },
+  {
+   "type": "p",
+   "text": "I do not need to know anything before I start. Every tool and every exercise is shown with a photo on the other pages."
+  },
+  {
+   "type": "list",
+   "ordered": false,
+   "items": [
+    "Don't know a tool? Look at the [Gym Equipment](/equipment) page.",
+    "Don't know an exercise? Look at the [Workouts](/workouts) page.",
+    "Don't know what to eat? Look at the [Diet](/diet) page."
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "how-this-page-works",
+   "title": "How this page works",
+   "level": 2,
+   "blocks": [
+    {
+     "type": "list",
+     "ordered": true,
+     "items": [
+      "The year is cut into **4 blocks**. Each block is **3 months**.",
+      "Each block has **one job**, a **weekly plan**, and **goals**.",
+      "At the end of a block I do a small **test**. Then I start the next block.",
+      "If I do not reach a goal, that is fine. I keep going and move the date."
+     ]
+    },
+    {
+     "type": "table",
+     "head": [
+      "Block",
+      "Months",
+      "The job"
+     ],
+     "rows": [
+      [
+       "**Block 1**",
+       "1, 2, 3",
+       "**Learn.** Learn the tools, learn the moves, build the habit."
+      ],
+      [
+       "**Block 2**",
+       "4, 5, 6",
+       "**Build.** Get stronger every week. First real pull-ups and dips."
+      ],
+      [
+       "**Block 3**",
+       "7, 8, 9",
+       "**Fix weak spots.** Find what is behind and catch it up."
+      ],
+      [
+       "**Block 4**",
+       "10, 11, 12",
+       "**Level up.** Pass the big test and start harder training."
+      ]
+     ]
+    }
+   ],
+   "subs": []
+  },
+  {
+   "id": "before-i-start--write-these-down",
+   "title": "Before I start — write these down",
+   "level": 2,
+   "blocks": [
+    {
+     "type": "p",
+     "text": "I fill this in once, on day one. It shows me later how far I have come."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Thing to measure",
+      "Today"
+     ],
+     "rows": [
+      [
+       "My body weight (morning)",
+       "____ kg"
+      ],
+      [
+       "My waist, at the belly button",
+       "____ cm"
+      ],
+      [
+       "Push-ups I can do without stopping",
+       "____"
+      ],
+      [
+       "How long I can hang from the bar",
+       "____ seconds"
+      ],
+      [
+       "How long I can hold a plank",
+       "____ seconds"
+      ],
+      [
+       "Three photos: front, side, back",
+       "☐ done"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "**My food numbers.** I work these out with the 5 small sums on the [Diet page](/diet#work-out-your-numbers)."
+    },
+    {
+     "type": "table",
+     "head": [
+      "",
+      "My number"
+     ],
+     "rows": [
+      [
+       "Calories each day",
+       "______"
+      ],
+      [
+       "Protein each day",
+       "______ g"
+      ],
+      [
+       "Water each day",
+       "3 to 4 litres"
+      ]
+     ]
+    }
+   ],
+   "subs": []
+  },
+  {
+   "id": "block-1--months-1-2-3-learn",
+   "title": "Block 1 — Months 1, 2, 3: LEARN",
+   "level": 1,
+   "blocks": [
+    {
+     "type": "p",
+     "text": "**The job:** learn every move with light weights. Go to the gym so often that it becomes normal."
+    },
+    {
+     "type": "p",
+     "text": "**Days:** 5 days a week."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Day",
+      "What I do"
+     ],
+     "rows": [
+      [
+       "Monday",
+       "[Day 1 — Push](/workouts#day-1--push-chest-shoulders-triceps)"
+      ],
+      [
+       "Tuesday",
+       "[Day 2 — Pull](/workouts#day-2--pull-back-biceps-grip)"
+      ],
+      [
+       "Wednesday",
+       "[Day 3 — Legs + Core](/workouts#day-3--legs--core)"
+      ],
+      [
+       "Thursday",
+       "[Day 4 — Gymnastics Skills](/workouts#day-4--gymnastics-skills--mobility)"
+      ],
+      [
+       "Friday",
+       "[Day 5 — Upper Body](/workouts#day-5--upper-body-strength)"
+      ],
+      [
+       "Saturday",
+       "Rest. Go for a walk."
+      ],
+      [
+       "Sunday",
+       "Rest. Go for a walk and stretch for 10 minutes."
+      ]
+     ]
+    }
+   ],
+   "subs": []
+  },
+  {
+   "id": "month-1-week-by-week",
+   "title": "Month 1, week by week",
+   "level": 2,
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "Week",
+      "What I do"
+     ],
+     "rows": [
+      [
+       "**Week 1**",
+       "Read the Gym Equipment page. In the gym, find each tool. Do each day's workout with **very light** weights and only **2 sets** of each exercise. Watch the video for each exercise before I try it."
+      ],
+      [
+       "**Week 2**",
+       "Same workouts. Still light. Now do **3 sets**. Ask a gym trainer to watch my squat, my bench press and my Romanian deadlift one time."
+      ],
+      [
+       "**Week 3**",
+       "Start my **training notebook**. Write the weight and the reps for every set."
+      ],
+      [
+       "**Week 4**",
+       "If a set felt easy and looked good, add a **little** weight next time."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "**If an exercise feels scary or too hard in month 1, I use the easy swap:**"
+    },
+    {
+     "type": "table",
+     "head": [
+      "Hard one",
+      "Easy swap for now"
+     ],
+     "rows": [
+      [
+       "Barbell bench press",
+       "Chest press machine, or dumbbell bench press"
+      ],
+      [
+       "Barbell squat",
+       "Goblet squat (holding one dumbbell), or leg press"
+      ],
+      [
+       "Pull-ups",
+       "Assisted pull-up machine, or lat pulldown"
+      ],
+      [
+       "Bar dips",
+       "Bench dips"
+      ],
+      [
+       "Wall handstand",
+       "Just walk my feet a little way up the wall"
+      ],
+      [
+       "Standing overhead press with the bar",
+       "Seated dumbbell shoulder press"
+      ]
+     ]
+    }
+   ],
+   "subs": []
+  },
+  {
+   "id": "months-2-and-3",
+   "title": "Months 2 and 3",
+   "level": 2,
+   "blocks": [
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      "Same 5 days.",
+      "Every week, try to do **one more rep** or **a little more weight** than last week.",
+      "Stop each set when I still have **2 good reps left**.",
+      "Move from the easy swaps to the real exercises, one at a time, when I feel ready."
+     ]
+    }
+   ],
+   "subs": []
+  },
+  {
+   "id": "every-day-in-block-1",
+   "title": "Every day in Block 1",
+   "level": 2,
+   "blocks": [
+    {
+     "type": "checklist",
+     "items": [
+      "Sleep 7 hours or more",
+      "Eat my protein",
+      "Drink my water",
+      "Walk 8,000 steps",
+      "Write my workout in my notebook"
+     ]
+    }
+   ],
+   "subs": []
+  },
+  {
+   "id": "goals-for-the-end-of-month-3",
+   "title": "Goals for the end of month 3",
+   "level": 2,
+   "blocks": [
+    {
+     "type": "p",
+     "text": "\"Body weight\" means my own weight on the scale."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Test",
+      "Goal",
+      "I did"
+     ],
+     "rows": [
+      [
+       "Gym visits",
+       "4 or more every week, for 12 weeks",
+       "____"
+      ],
+      [
+       "Push-ups",
+       "15 to 20",
+       "____"
+      ],
+      [
+       "Pull-ups",
+       "1 full pull-up, **or** 5 slow lower-downs (5 seconds each)",
+       "____"
+      ],
+      [
+       "Hang from the bar",
+       "45 to 60 seconds",
+       "____"
+      ],
+      [
+       "Plank",
+       "60 seconds",
+       "____"
+      ],
+      [
+       "Hollow body hold",
+       "30 to 40 seconds",
+       "____"
+      ],
+      [
+       "Handstand, chest to the wall",
+       "30 seconds",
+       "____"
+      ],
+      [
+       "Goblet squat",
+       "A dumbbell that weighs about a quarter of my body weight, 10 times",
+       "____"
+      ],
+      [
+       "Barbell squat",
+       "A bit more than half my body weight, 5 times",
+       "____"
+      ],
+      [
+       "Bench press",
+       "About half my body weight, 5 times",
+       "____"
+      ],
+      [
+       "Touch my toes",
+       "With straight legs",
+       "____"
+      ],
+      [
+       "I know the tools",
+       "I can name every tool I use",
+       "☐"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "When I pass most of these, I have finished **Level 1**. The full test is on the [Training System page](/system#level-tests--when-do-i-move-up)."
+    }
+   ],
+   "subs": []
+  },
+  {
+   "id": "block-2--months-4-5-6-build",
+   "title": "Block 2 — Months 4, 5, 6: BUILD",
+   "level": 1,
+   "blocks": [
+    {
+     "type": "p",
+     "text": "**The job:** get stronger every week. Do my first real pull-ups and dips."
+    },
+    {
+     "type": "p",
+     "text": "**Days:** 6 days a week. I add Saturday."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Day",
+      "What I do"
+     ],
+     "rows": [
+      [
+       "Monday to Friday",
+       "Same as Block 1"
+      ],
+      [
+       "Saturday",
+       "[Day 6 — Lower Body + Core](/workouts#day-6--lower-body--core-level-2)"
+      ],
+      [
+       "Sunday",
+       "Rest. Walk and stretch."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "**What changes:**"
+    },
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      "**How I add weight:** I keep the same weight until I can do the **top number of reps on every set**. Then I add a little weight and start again from the low number.",
+      "**Pull-ups and dips come first.** These two matter most for gymnastics. I never skip them.",
+      "**Easy cardio 2 times a week:** 20 to 30 minutes of uphill walking on the treadmill, after training.",
+      "**Measure my waist again** at the start of month 4. If it changed a lot, I do my food sums again."
+     ]
+    }
+   ],
+   "subs": []
+  },
+  {
+   "id": "goals-for-the-end-of-month-6",
+   "title": "Goals for the end of month 6",
+   "level": 2,
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "Test",
+      "Goal",
+      "I did"
+     ],
+     "rows": [
+      [
+       "Pull-ups",
+       "5",
+       "____"
+      ],
+      [
+       "Dips on the bars",
+       "6 to 8",
+       "____"
+      ],
+      [
+       "Push-ups",
+       "25",
+       "____"
+      ],
+      [
+       "Squat",
+       "Almost my body weight, 5 times",
+       "____"
+      ],
+      [
+       "Bench press",
+       "About two-thirds of my body weight, 5 times",
+       "____"
+      ],
+      [
+       "Deadlift",
+       "A bit more than my body weight, 5 times",
+       "____"
+      ],
+      [
+       "Overhead press",
+       "A bit less than half my body weight, 5 times",
+       "____"
+      ],
+      [
+       "Handstand, chest to the wall",
+       "60 seconds",
+       "____"
+      ],
+      [
+       "Tuck L-sit",
+       "20 seconds",
+       "____"
+      ],
+      [
+       "Crow pose",
+       "20 seconds",
+       "____"
+      ],
+      [
+       "Hollow body hold",
+       "60 seconds",
+       "____"
+      ],
+      [
+       "Hanging leg raise, straight legs",
+       "8",
+       "____"
+      ]
+     ]
+    }
+   ],
+   "subs": []
+  },
+  {
+   "id": "block-3--months-7-8-9-fix-weak-spots",
+   "title": "Block 3 — Months 7, 8, 9: FIX WEAK SPOTS",
+   "level": 1,
+   "blocks": [
+    {
+     "type": "p",
+     "text": "**The job:** look at the big test for Level 2. Find the lines I cannot pass yet. Work hardest on those."
+    },
+    {
+     "type": "p",
+     "text": "**Days:** 6 days a week. Same days as Block 2."
+    },
+    {
+     "type": "p",
+     "text": "**What I do:**"
+    },
+    {
+     "type": "list",
+     "ordered": true,
+     "items": [
+      "At the start of month 7, I try every line of the [Level 2 → Level 3 test](/system#level-2--level-3).",
+      "I circle my **2 weakest lines**.",
+      "For 3 months, I do those 2 things **first** in the workout, when I am fresh. I also add **1 extra set** for them.",
+      "Everything else stays the same.",
+      "I take **one easy week** in month 8: same exercises, half the sets, lighter weights."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "**New things to get:**"
+    },
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      "**Chalk** — so my hands do not slip.",
+      "**Gymnastic rings** — to hang on the pull-up bar. I start with ring rows and holding myself still on top of the rings."
+     ]
+    }
+   ],
+   "subs": []
+  },
+  {
+   "id": "goals-for-the-end-of-month-9",
+   "title": "Goals for the end of month 9",
+   "level": 2,
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "Test",
+      "Goal",
+      "I did"
+     ],
+     "rows": [
+      [
+       "Pull-ups",
+       "7",
+       "____"
+      ],
+      [
+       "Dips on the bars",
+       "9",
+       "____"
+      ],
+      [
+       "Push-ups",
+       "28",
+       "____"
+      ],
+      [
+       "Squat",
+       "My body weight, 5 times",
+       "____"
+      ],
+      [
+       "Bench press",
+       "Three-quarters of my body weight, 5 times",
+       "____"
+      ],
+      [
+       "Deadlift",
+       "My body weight and a quarter more, 5 times",
+       "____"
+      ],
+      [
+       "Overhead press",
+       "Half my body weight, 5 times",
+       "____"
+      ],
+      [
+       "Tuck L-sit",
+       "25 seconds",
+       "____"
+      ],
+      [
+       "Handstand",
+       "60 seconds at the wall, and my feet come off the wall for 2 or 3 seconds",
+       "____"
+      ],
+      [
+       "Palms on the floor",
+       "With straight legs",
+       "____"
+      ]
+     ]
+    }
+   ],
+   "subs": []
+  },
+  {
+   "id": "block-4--months-10-11-12-level-up",
+   "title": "Block 4 — Months 10, 11, 12: LEVEL UP",
+   "level": 1,
+   "blocks": [
+    {
+     "type": "p",
+     "text": "**The job:** pass the Level 2 → Level 3 test. Then begin Level 3 training."
+    },
+    {
+     "type": "p",
+     "text": "**Days:** 6 days a week."
+    },
+    {
+     "type": "p",
+     "text": "**What I do:**"
+    },
+    {
+     "type": "list",
+     "ordered": true,
+     "items": [
+      "**Month 10:** take the full [Level 2 → Level 3 test](/system#level-2--level-3). If I pass every line, I move to Level 3. If not, I keep doing Block 3 work on the lines I missed and test again each month.",
+      "**When I pass:** I use the **Level 3 column** in the [day-by-day ladders](/system#day-by-day-exercise-ladders). The days stay the same. Some exercises become harder ones.",
+      "**Skill time first:** on Push day I start with 10 minutes of handstand practice. On Pull day I start with 10 minutes of hanging skills.",
+      "**Join a class:** I look for a gymnastics or calisthenics class for adults, once a week. A coach can hold me and teach me rolls, rings and bar skills safely.",
+      "**Get a dip belt** when I can do 10 pull-ups, so I can hang a small weight on myself."
+     ]
+    }
+   ],
+   "subs": []
+  },
+  {
+   "id": "goals-for-the-end-of-month-12",
+   "title": "Goals for the end of month 12",
+   "level": 2,
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "Test",
+      "Goal",
+      "I did"
+     ],
+     "rows": [
+      [
+       "Pull-ups",
+       "8 to 10",
+       "____"
+      ],
+      [
+       "Dips on the bars",
+       "10 to 12",
+       "____"
+      ],
+      [
+       "Push-ups",
+       "30",
+       "____"
+      ],
+      [
+       "Squat",
+       "A little more than my body weight, 5 times",
+       "____"
+      ],
+      [
+       "Bench press",
+       "Three-quarters of my body weight or more, 5 times",
+       "____"
+      ],
+      [
+       "Deadlift",
+       "About one and a third of my body weight, 5 times",
+       "____"
+      ],
+      [
+       "Overhead press",
+       "Half my body weight or more, 5 times",
+       "____"
+      ],
+      [
+       "Tuck L-sit",
+       "30 seconds",
+       "____"
+      ],
+      [
+       "Handstand",
+       "Free, away from the wall, for 3 to 5 seconds",
+       "____"
+      ],
+      [
+       "Tuck front lever",
+       "My first holds of 5 seconds",
+       "____"
+      ],
+      [
+       "How I look",
+       "Photos show a clear change from day one",
+       "☐"
+      ]
+     ]
+    }
+   ],
+   "subs": []
+  },
+  {
+   "id": "after-the-first-year--the-same-pattern-forever",
+   "title": "After the first year — the same pattern, forever",
+   "level": 1,
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Every 3 months I do the same 4 steps:"
+    },
+    {
+     "type": "list",
+     "ordered": true,
+     "items": [
+      "**Test.** Try every line of my current level test.",
+      "**Pick 2.** Choose my 2 weakest lines.",
+      "**Train.** Follow the forever week for 3 months. Do my 2 weak things first.",
+      "**Rest and repeat.** Take one easy week, then start the next block."
+     ]
+    },
+    {
+     "type": "table",
+     "head": [
+      "Time",
+      "Where I should be"
+     ],
+     "rows": [
+      [
+       "Year 2",
+       "Level 3, working toward Level 4"
+      ],
+      [
+       "Year 3",
+       "Level 4, working toward Level 5"
+      ],
+      [
+       "After",
+       "Level 5 — Monster"
+      ]
+     ]
+    }
+   ],
+   "subs": []
+  },
+  {
+   "id": "my-next-block-copy-this-each-time",
+   "title": "My next block (copy this each time)",
+   "level": 2,
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "",
+      ""
+     ],
+     "rows": [
+      [
+       "Block dates",
+       "from ________ to ________"
+      ],
+      [
+       "My level now",
+       "________"
+      ],
+      [
+       "My 2 weak things",
+       "1. ____________ 2. ____________"
+      ],
+      [
+       "My 3 goals",
+       "1. ____________ 2. ____________ 3. ____________"
+      ],
+      [
+       "Easy week planned for",
+       "________"
+      ]
+     ]
+    }
+   ],
+   "subs": []
+  },
+  {
+   "id": "monthly-check",
+   "title": "Monthly check",
+   "level": 1,
+   "blocks": [
+    {
+     "type": "p",
+     "text": "I fill one row on the first Sunday of each month."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Month",
+      "Body weight",
+      "Waist",
+      "Pull-ups",
+      "Dips",
+      "Push-ups",
+      "Squat × 5",
+      "Bench × 5",
+      "Handstand (seconds)",
+      "Days I missed"
+     ],
+     "rows": [
+      [
+       "Start",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "1",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "2",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "3",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "4",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "5",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "6",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "7",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "8",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "9",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "10",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "11",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "12",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    }
+   ],
+   "subs": []
+  },
+  {
+   "id": "three-rules-i-never-break",
+   "title": "Three rules I never break",
+   "level": 2,
+   "blocks": [
+    {
+     "type": "list",
+     "ordered": true,
+     "items": [
+      "**Good form first.** A light weight done right beats a heavy weight done wrong.",
+      "**Pain in a joint means stop.** Sore muscles are fine. Sharp pain is not. If it lasts a week, I see a physiotherapist.",
+      "**Never miss twice.** One missed day is life. Two in a row is a new habit. I go back the next day."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "*This is general training advice, not medical advice.*"
+    }
+   ],
+   "subs": []
+  }
+ ]
+}

@@ -1,189 +1,14 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
-import ReactMarkdown from 'react-markdown'
-import remarkGfm from 'remark-gfm'
-import rehypeRaw from 'rehype-raw'
-import rehypeSlug from 'rehype-slug'
-import GithubSlugger from 'github-slugger'
-import { pages, resolveLink } from './pages.js'
-import { photoSrc } from './photos.js'
-import Home from './Home.jsx'
-
-// ---------- helpers ----------
-
-// Builds the "On this page" list from the headings in a Markdown file.
-function buildToc(markdown) {
-  const slugger = new GithubSlugger()
-  const toc = []
-  let inCode = false
-  let seenTitle = false
-  for (const line of markdown.split('\n')) {
-    if (line.startsWith('```')) inCode = !inCode
-    if (inCode) continue
-    const m = /^(#{1,3}) (.+)$/.exec(line.trim())
-    if (!m) continue
-    const text = m[2]
-      .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
-      .replace(/[*_`]/g, '')
-      .trim()
-    const id = slugger.slug(text) // must run for every heading to stay in step with rehype-slug
-    if (!seenTitle && m[1].length === 1) {
-      seenTitle = true
-      continue
-    }
-    if (m[1].length <= 2) toc.push({ id, text, level: m[1].length })
-  }
-  return toc
-}
-
-// Jumps to a heading. If the heading is inside a closed "tap to open" box, opens it first.
-function scrollToId(id, smooth = true) {
-  const el = document.getElementById(id)
-  if (!el) return
-  for (let box = el.closest('details'); box; box = box.parentElement?.closest('details')) box.open = true
-  el.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' })
-}
-
-// Monday = Day 1 … Saturday = Day 6, Sunday = rest.
-function todaysDayNumber() {
-  const d = new Date().getDay() // 0 = Sunday
-  return d === 0 ? null : d
-}
-
-// ---------- Markdown rendering ----------
-
-function makeComponents() {
-  return {
-    a({ href, children, node, ...rest }) {
-      const internal = resolveLink(href)
-      if (internal) return <Link to={internal}>{children}</Link>
-      if (href && href.startsWith('#')) {
-        return (
-          <a
-            href={href}
-            onClick={(e) => {
-              e.preventDefault()
-              const id = decodeURIComponent(href.slice(1))
-              window.history.replaceState(null, '', '#' + id)
-              scrollToId(id)
-            }}
-          >
-            {children}
-          </a>
-        )
-      }
-      const isVideo = href && href.includes('youtube.com')
-      return (
-        <a href={href} target="_blank" rel="noopener noreferrer" className={isVideo ? 'video-link' : undefined} {...rest}>
-          {children}
-        </a>
-      )
-    },
-    table({ children, node, ...rest }) {
-      return (
-        <div className="table-wrap">
-          <table {...rest}>{children}</table>
-        </div>
-      )
-    },
-    // Use the site's own copy of the photo. If that fails, fall back to the internet one.
-    img({ node, src, ...rest }) {
-      return (
-        <img
-          loading="lazy"
-          src={photoSrc(src)}
-          onError={(e) => {
-            if (e.currentTarget.src !== src) e.currentTarget.src = src
-          }}
-          {...rest}
-        />
-      )
-    },
-    // Checklists in the Markdown become boxes you can really tick.
-    input({ node, disabled, checked, ...rest }) {
-      return <input {...rest} defaultChecked={checked} />
-    },
-  }
-}
-
-function Page({ page }) {
-  const toc = useMemo(() => buildToc(page.content), [page])
-  const components = useMemo(() => makeComponents(), [])
-  const location = useLocation()
-
-  useEffect(() => {
-    document.title = `${page.title} — Gym Guide`
-    if (location.hash) {
-      const id = decodeURIComponent(location.hash.slice(1))
-      // Photos load late and push the page down, so jump a few times until it settles.
-      const timers = [0, 300, 1000, 2000].map((ms) => setTimeout(() => scrollToId(id, false), ms))
-      return () => timers.forEach(clearTimeout)
-    } else {
-      window.scrollTo(0, 0)
-    }
-  }, [page, location.hash])
-
-  const todayNumber = todaysDayNumber()
-  const todayEntry =
-    page.path === '/workouts' && todayNumber ? toc.find((t) => t.text.startsWith(`Day ${todayNumber} `)) : null
-
-  return (
-    <div className="page">
-      <article className="content">
-        {page.path === '/' && <Home />}
-        {page.path === '/workouts' && (
-          <div className="today-bar">
-            {todayEntry ? (
-              <button className="today-btn" onClick={() => scrollToId(todayEntry.id)}>
-                Go to today's workout → {todayEntry.text}
-              </button>
-            ) : (
-              <span className="today-rest">Today is your rest day. Walk 30 minutes and stretch.</span>
-            )}
-          </div>
-        )}
-        <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw, rehypeSlug]} components={components}>
-          {page.content}
-        </ReactMarkdown>
-        <PrevNext page={page} />
-      </article>
-
-      {toc.length > 1 && (
-        <aside className="toc">
-          <div className="toc-title">On this page</div>
-          {toc.map((t) => (
-            <a
-              key={t.id}
-              href={'#' + t.id}
-              className={'toc-link level-' + t.level}
-              onClick={(e) => {
-                e.preventDefault()
-                window.history.replaceState(null, '', '#' + t.id)
-                scrollToId(t.id)
-              }}
-            >
-              {t.text}
-            </a>
-          ))}
-        </aside>
-      )}
-    </div>
-  )
-}
-
-function PrevNext({ page }) {
-  const i = pages.indexOf(page)
-  const prev = pages[i - 1]
-  const next = pages[i + 1]
-  return (
-    <nav className="prev-next">
-      {prev ? <Link to={prev.path}>← {prev.title}</Link> : <span />}
-      {next ? <Link to={next.path}>{next.title} →</Link> : <span />}
-    </nav>
-  )
-}
-
-// ---------- layout ----------
+import { NAV, SHOW_PERSONAL } from './nav.js'
+import { Icon, Lightbox } from './ui.jsx'
+import Start from './pages/Start.jsx'
+import Equipment from './pages/Equipment.jsx'
+import System from './pages/System.jsx'
+import Workouts from './pages/Workouts.jsx'
+import Diet from './pages/Diet.jsx'
+import Motivation from './pages/Motivation.jsx'
+import Plan from './pages/Plan.jsx'
 
 function useTheme() {
   const [theme, setTheme] = useState(() => {
@@ -198,26 +23,148 @@ function useTheme() {
   return [theme, () => setTheme(theme === 'dark' ? 'light' : 'dark')]
 }
 
+// ---------- Install as an app ----------
+// Chrome on Android can install the site with one tap, but only when it offers to
+// (the site must be on https). iPhones never offer: there you add it from the Share menu.
+// So on every phone we show an Install button. One tap installs when the browser allows it;
+// otherwise the button opens short steps for that phone.
+let savedOffer = null
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault()
+  savedOffer = e // can arrive before the page is drawn, so keep it here
+  window.dispatchEvent(new Event('install-offer'))
+})
+
+const isInstalled = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true
+const phoneKind = () => {
+  const ua = navigator.userAgent
+  if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'iphone'
+  if (/Android/.test(ua)) return 'android'
+  return ''
+}
+
+function useInstall() {
+  const [offer, setOffer] = useState(savedOffer)
+  const [installed, setInstalled] = useState(isInstalled)
+  const [help, setHelp] = useState(false)
+  useEffect(() => {
+    const ready = () => setOffer(savedOffer)
+    const done = () => { savedOffer = null; setOffer(null); setInstalled(true); setHelp(false) }
+    window.addEventListener('install-offer', ready)
+    window.addEventListener('appinstalled', done)
+    return () => { window.removeEventListener('install-offer', ready); window.removeEventListener('appinstalled', done) }
+  }, [])
+  const kind = phoneKind()
+  const show = !installed && (offer || kind)
+  const start = async () => {
+    if (!offer) return setHelp(true)
+    offer.prompt()
+    await offer.userChoice
+    savedOffer = null
+    setOffer(null)
+  }
+  return { show, start, help, closeHelp: () => setHelp(false), kind }
+}
+
+// Steps for phones where the browser cannot install with one tap.
+function InstallHelp({ kind, onClose }) {
+  useEffect(() => {
+    const onKey = (e) => e.key === 'Escape' && onClose()
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [onClose])
+  const steps = kind === 'iphone'
+    ? ['Open this site in Safari.', 'Tap the Share button (a square with an arrow pointing up).', 'Scroll down and tap "Add to Home Screen".', 'Tap "Add". The Gym Guide icon is now on your home screen.']
+    : ['Open this site in Chrome.', 'Tap the three dots ⋮ at the top right.', 'Tap "Add to Home screen" or "Install app".', 'Tap "Install". The Gym Guide icon is now on your home screen.']
+  return (
+    <div className="sheet-back" onClick={onClose}>
+      <div className="sheet" role="dialog" aria-modal="true" aria-label="How to install" onClick={(e) => e.stopPropagation()}>
+        <button className="sheet-close" onClick={onClose} aria-label="Close">✕</button>
+        <span className="brand-mark"><Icon name="down" size={18} /></span>
+        <h2>Install Gym Guide</h2>
+        <p>Put the guide on your home screen. It opens like an app and works in the gym with no internet.</p>
+        <ol>{steps.map((t) => <li key={t}>{t}</li>)}</ol>
+        {!window.isSecureContext && <p className="sheet-warn">This address is not secure (it starts with http, not https), so the phone will not offer to install it. Open the real, published site and it will work.</p>}
+        <button className="btn" onClick={onClose}>Got it</button>
+      </div>
+    </div>
+  )
+}
+
+// How far down the page you are (0 to 1), and whether you have scrolled a long way.
+function useScroll() {
+  const [state, setState] = useState({ part: 0, far: false })
+  useEffect(() => {
+    let frame
+    const read = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      setState({ part: max > 0 ? window.scrollY / max : 0, far: window.scrollY > 700 })
+    }
+    const onScroll = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(read) }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+  return state
+}
+
+// Cards below the screen slide up softly as you scroll to them.
+function useReveal() {
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }),
+      { rootMargin: '0px 0px -6% 0px' }
+    )
+    const seen = new WeakSet()
+    const tag = () =>
+      document.querySelectorAll('.content .card, .content .band, .content .tool-group > h2, .content .stat, .content .page-card').forEach((el) => {
+        if (seen.has(el)) return
+        seen.add(el)
+        if (el.getBoundingClientRect().top > window.innerHeight * 0.92) { el.classList.add('rv'); io.observe(el) }
+      })
+    tag()
+    const mo = new MutationObserver(tag)
+    mo.observe(document.querySelector('.main'), { childList: true, subtree: true })
+    return () => { io.disconnect(); mo.disconnect() }
+  }, [])
+}
+
+function PrevNext() {
+  const { pathname } = useLocation()
+  const i = NAV.findIndex((p) => p.path === pathname)
+  if (i < 0) return null
+  const prev = NAV[i - 1], next = NAV[i + 1]
+  return (
+    <nav className="prev-next">
+      {prev ? <Link to={prev.path} className="pn"><small>Back</small><span>← {prev.title}</span></Link> : <span />}
+      {next ? <Link to={next.path} className="pn next"><small>Next</small><span>{next.title} →</span></Link> : <span />}
+    </nav>
+  )
+}
+
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [theme, toggleTheme] = useTheme()
   const location = useLocation()
-
+  const { part, far } = useScroll()
+  useReveal()
+  const install = useInstall()
   useEffect(() => setMenuOpen(false), [location.pathname])
-
-  const groups = [...new Set(pages.map((p) => p.group))]
+  const groups = [...new Set(NAV.map((p) => p.group))]
 
   return (
     <div className="app">
+      <div className="read-bar" style={{ transform: `scaleX(${part})` }} />
       <header className="topbar">
-        <button className="icon-btn menu-btn" aria-label="Open menu" onClick={() => setMenuOpen(!menuOpen)}>
-          ☰
-        </button>
+        <button className="icon-btn menu-btn" aria-label="Open menu" onClick={() => setMenuOpen(!menuOpen)}><Icon name="menu" /></button>
         <Link to="/" className="brand">
-          Gym Guide <span>Beginner → Monster</span>
+          <span className="brand-mark"><Icon name="tools" size={18} /></span>
+          <span className="brand-name">Gym Guide</span>
+          <span className="brand-tag">Beginner → Monster</span>
         </Link>
+        {install.show && <button className="install-btn" onClick={install.start}><Icon name="down" size={16} /> Install<span> app</span></button>}
         <button className="icon-btn" aria-label="Switch light or dark mode" onClick={toggleTheme}>
-          {theme === 'dark' ? '☀️' : '🌙'}
+          <Icon name={theme === 'dark' ? 'sun' : 'moon'} />
         </button>
       </header>
 
@@ -225,27 +172,50 @@ export default function App() {
         {groups.map((g) => (
           <div key={g} className="nav-group">
             <div className="nav-group-title">{g}</div>
-            {pages
-              .filter((p) => p.group === g)
-              .map((p) => (
-                <NavLink key={p.path} to={p.path} end className="nav-link">
-                  <span className="nav-icon">{p.icon}</span>
-                  {p.title}
-                </NavLink>
-              ))}
+            {NAV.filter((p) => p.group === g).map((p) => (
+              <NavLink key={p.path} to={p.path} end className="nav-link">
+                <span className="nav-icon"><Icon name={p.icon} size={18} /></span>
+                {p.title}
+              </NavLink>
+            ))}
           </div>
         ))}
+        <p className="side-note">Show up. Add a little. Repeat.</p>
       </nav>
       {menuOpen && <div className="backdrop" onClick={() => setMenuOpen(false)} />}
 
       <main className="main">
-        <Routes>
-          {pages.map((p) => (
-            <Route key={p.path} path={p.path} element={<Page page={p} />} />
-          ))}
-          <Route path="*" element={<Page page={pages[0]} />} />
-        </Routes>
+        <div className="content" key={location.pathname}>
+          <Routes>
+            <Route path="/" element={<Start />} />
+            <Route path="/equipment" element={<Equipment />} />
+            <Route path="/system" element={<System />} />
+            <Route path="/workouts" element={<Workouts />} />
+            <Route path="/diet" element={<Diet />} />
+            <Route path="/motivation" element={<Motivation />} />
+            {SHOW_PERSONAL && <Route path="/my-plan" element={<Plan />} />}
+            <Route path="*" element={<Start />} />
+          </Routes>
+          <PrevNext />
+          <footer className="foot">Gym Guide · General training advice, not medical advice.</footer>
+        </div>
       </main>
+
+      {/* phones get the pages as a bar at the bottom, under the thumb */}
+      <nav className="bottom-nav" aria-label="Pages">
+        {NAV.map((p) => (
+          <NavLink key={p.path} to={p.path} end>
+            <Icon name={p.icon} size={21} />
+            <span>{p.short}</span>
+          </NavLink>
+        ))}
+      </nav>
+
+      <button className={'to-top' + (far ? ' show' : '')} aria-label="Back to top" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+        <Icon name="up" />
+      </button>
+      <Lightbox />
+      {install.help && <InstallHelp kind={install.kind} onClose={install.closeHelp} />}
     </div>
   )
 }
