@@ -1,0 +1,101 @@
+// The lines shown in the banner on the home page.
+// Add as many as you like: one line of text per quote.
+export const QUOTES = [
+  // showing up
+  'Show up. That is most of it.',
+  'Never miss twice.',
+  'You do not need to feel ready. You need to start.',
+  'The hardest lift is the gym door.',
+  'Tired is a feeling. Going is a choice.',
+  'Small days still count.',
+  'A bad workout beats no workout.',
+  'Go when you feel like it. Go when you do not.',
+  'Today is one brick. Lay it.',
+  'Be the person who goes anyway.',
+  'Start where you are. Use what you have.',
+  'First you make the habit. Then the habit makes you.',
+
+  // getting stronger
+  'A little more than last time.',
+  'One rep better. One day at a time.',
+  'Strong is built on boring days.',
+  'Add one rep. That is the whole secret.',
+  'Slow down the rep. Speed up the progress.',
+  'Light and right beats heavy and wrong.',
+  'Good form first. Heavy later.',
+  'Earn the next plate.',
+  'Strength is a skill. Practise it.',
+  'The weight does not lie. It tells you where you are.',
+  'What was hard last month is your warm-up now.',
+  'Every strong person started with the empty bar.',
+
+  // patience
+  'Compare yourself with you, last month.',
+  'Trees grow slowly. So do muscles.',
+  'You cannot rush it. You can only not quit.',
+  'One year from now you will be glad you started today.',
+  'Months, not days. Years, not weeks.',
+  'Slow progress is still progress.',
+  'Do not count the days. Make the days count.',
+  'The mirror is slow. The notebook is honest.',
+  'Plant today. Lift it tomorrow.',
+  'It never gets easier. You get stronger.',
+  'Be patient with the result. Be strict with the work.',
+  'Drop by drop, the bucket fills.',
+
+  // mind
+  'Your body can do it. Tell your mind.',
+  'Fear shrinks when you touch the bar.',
+  'Be proud, then do one more.',
+  'Nobody is watching you. They are busy with their own set.',
+  'Do it scared. Do it small. Do it.',
+  'Calm mind. Hard set.',
+  'You are not behind. You are on your own road.',
+  'Talk to yourself like a good coach would.',
+  'Finish what you wrote in the notebook.',
+  'Discipline is just remembering what you want.',
+  'When it gets hard, it starts to work.',
+  'Make your future self say thank you.',
+
+  // food, sleep, rest
+  'Sleep is training too.',
+  'Eat like you want the result.',
+  'Muscles are built in the kitchen and in bed.',
+  'Water first. Then everything else.',
+  'Rest is part of the plan, not a break from it.',
+  'Protein in every meal. Every day.',
+  'Sore today. Strong tomorrow.',
+  'You cannot out-train a bad plate.',
+
+  // gymnastics
+  'Hang more. Push more. Hold more.',
+  'Upside down is just another way up.',
+  'Hold the shape. The shape is the skill.',
+  'First the wall. Then the air.',
+  'Tight body, light body.',
+  'Own your body weight before you add more.',
+]
+
+// Photos behind the quotes. They are the site's own copies (public/photos).
+export const QUOTE_PHOTOS = [
+  '/photos/ex/Barbell_Deadlift/1.jpg',
+  '/photos/ex/Pullups/1.jpg',
+  '/photos/ex/Barbell_Squat/1.jpg',
+  '/photos/ex/Muscle_Up/1.jpg',
+  '/photos/ex/Standing_Military_Press/1.jpg',
+  '/photos/ex/Ring_Dips/0.jpg',
+  '/photos/ex/Barbell_Bench_Press_-_Medium_Grip/1.jpg',
+  '/photos/ex/Handstand_Push-Ups/0.jpg',
+  '/photos/ex/Weighted_Pull_Ups/1.jpg',
+  '/photos/ex/Front_Box_Jump/1.jpg',
+  '/photos/ex/Dips_-_Chest_Version/0.jpg',
+  '/photos/ex/Battling_Ropes/0.jpg',
+  '/photos/ex/Hanging_Leg_Raise/1.jpg',
+  '/photos/ex/Sled_Push/0.jpg',
+  '/photos/ex/Kettlebell_Pistol_Squat/1.jpg',
+  '/photos/ex/Farmers_Walk/0.jpg',
+  '/photos/ex/Chin-Up/1.jpg',
+  '/photos/ex/Rope_Jumping/0.jpg',
+  '/photos/ex/Barbell_Hip_Thrust/1.jpg',
+  '/photos/ex/Running_Treadmill/0.jpg',
+]
